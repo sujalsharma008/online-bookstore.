@@ -1,42 +1,105 @@
-# LG6 – Brief 41: Online Bookstore API
+# 📚 Online Bookstore
 
-RESTful API built with Node.js, Express, MongoDB, Mongoose, JWT, and bcryptjs.
+A REST API for an online bookstore built with **Node.js, Express and MongoDB**. Users can register and log in, the admin manages books, and customers place and cancel orders.
 
-## Business Rules
-- **Access Rule:** Only the `admin` role can add (and update/delete) books.
-- **Data Rule:** Order `quantity` cannot exceed the book's available `stock` (enforced atomically on order creation).
-- **Limit Rule:** An order can be cancelled only before shipping (`status === 'pending'`). Cancelling restores the book stock.
+Backend Development Fundamentals (BDF) group project · **LG6 · Brief 41**
 
-## Setup
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Configure `.env` with your `PORT`, `MONGO_URI`, `JWT_SECRET`, and `ADMIN_KEY` (copy `.env.example`).
-3. Start the server:
-   ```bash
-   npm run dev
-   ```
+## ✨ Features
 
-## API Endpoints
+- JWT login with bcrypt password hashing
+- Role-based access (`admin` and `customer`)
+- Create, view, update and delete books
+- Place, view and cancel orders with automatic stock updates
+- Central error handling and input validation
+- Postman collection with 48 requests
 
-| Method | Endpoint | Auth / Role | Description |
+## 📏 Business Rules
+
+| Rule | What it means |
+| :--- | :--- |
+| **Access rule** | Only the admin can add books |
+| **Data rule** | Order quantity cannot exceed the available stock |
+| **Limit rule** | An order can be cancelled only before shipping |
+
+Order status moves `pending → shipped → delivered`, or `pending → cancelled`.
+
+## 🛠️ Tech Stack
+
+Node.js · Express · MongoDB · Mongoose · JSON Web Token · bcryptjs · dotenv
+
+## 🚀 Getting Started
+
+You need [Node.js](https://nodejs.org) and a running MongoDB server.
+
+```bash
+git clone https://github.com/sujalsharma008/online-bookstore..git bookstore
+cd bookstore
+npm install
+```
+
+Copy `.env.example` to `.env` and set your values:
+
+```env
+PORT=3000
+MONGO_URI=mongodb://127.0.0.1:27017/online_bookstore_db
+JWT_SECRET=your_long_random_secret
+ADMIN_KEY=your_admin_key
+```
+
+Start the server:
+
+```bash
+npm run dev
+```
+
+The API runs at `http://localhost:3000`.
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| POST | `/api/auth/register` | Public | Register a new user (`customer`, or `admin` with `adminKey`) |
-| POST | `/api/auth/login` | Public | Login and receive a JWT token |
-| GET | `/api/books` | Authenticated | List all books |
-| GET | `/api/books/:id` | Authenticated | Get a single book |
-| POST | `/api/books` | Admin | Add a new book (**Access Rule**) |
+| POST | `/api/auth/register` | Public | Register (admin needs `adminKey`) |
+| POST | `/api/auth/login` | Public | Log in and get a token |
+| GET | `/api/books` | Logged in | List all books |
+| GET | `/api/books/:id` | Logged in | View one book |
+| POST | `/api/books` | Admin | Add a book |
 | PUT | `/api/books/:id` | Admin | Update a book |
 | DELETE | `/api/books/:id` | Admin | Delete a book |
-| POST | `/api/orders` | Authenticated | Place an order (**Data Rule**) |
-| GET | `/api/orders` | Authenticated | Admin: all orders; Customer: own orders |
-| GET | `/api/orders/:id` | Owner / Admin | Get a specific order |
-| PATCH | `/api/orders/:id/cancel` | Owner / Admin | Cancel before shipping (**Limit Rule**) |
-| PATCH | `/api/orders/:id/status` | Admin | Move status `pending` → `shipped` → `delivered`, or `pending` → `cancelled` |
+| POST | `/api/orders` | Logged in | Place an order |
+| GET | `/api/orders` | Logged in | Own orders (admin sees all) |
+| GET | `/api/orders/:id` | Owner / Admin | View one order |
+| PATCH | `/api/orders/:id/cancel` | Owner / Admin | Cancel a pending order |
+| PATCH | `/api/orders/:id/status` | Admin | Change order status |
 
-## Postman Tests
+Protected routes need this header: `Authorization: Bearer <token>`
+
+## 🧪 Testing
+
 1. Start the server.
-2. In Postman, import `postman/bookstore.postman_collection.json`.
+2. Import `postman/bookstore.postman_collection.json` into Postman.
 3. Set the collection variable `adminKey` to the `ADMIN_KEY` in your `.env`.
 4. Run the whole collection in order.
+
+## 📁 Project Structure
+
+```
+config/        database connection
+controllers/   request logic
+middlewares/   authentication, roles, errors
+models/        User, Book, Order
+routes/        API routes
+postman/       test collection
+server.js      entry point
+```
+
+## 👥 Team
+
+| Role | Member | Work |
+| :---: | :--- | :--- |
+| 1 | S. Amrutha | Server, database, user model, registration |
+| 2 | Tatipally Nithika | Login and token |
+| 3 | Ronda Teja Sree | Auth middleware and Access rule |
+| 4 | Sujal Sharma | Books and orders CRUD, Limit rule |
+| 5 | Vinit Kumar Nayak | Validation, error handling, tests, README, Data rule |
+
+**Guide:** Mr. Joel Prashanth. D, Assistant Professor
