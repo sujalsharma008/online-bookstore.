@@ -80,6 +80,12 @@ Protected routes need this header: `Authorization: Bearer <token>`
 3. Set the collection variable `adminKey` to the `ADMIN_KEY` in your `.env`.
 4. Run the whole collection in order.
 
+With the server running:
+
+```bash
+npx newman@6.2.1 run postman/bookstore.postman_collection.json
+```
+
 ## 📁 Project Structure
 
 ```
